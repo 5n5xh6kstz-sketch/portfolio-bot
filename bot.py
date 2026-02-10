@@ -1,4 +1,13 @@
-﻿import asyncio
+﻿import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Загружаем переменные из .env
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN не найден! Проверьте файл .env")
+
+import asyncio
 import logging
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, CallbackQuery
